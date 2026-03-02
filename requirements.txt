@@ -1,0 +1,39 @@
+# ── Core ML / Audio ───────────────────────────────────────────────────────────
+# Python 3.10–3.12 compatible (TensorFlow/CREPE removed — pYIN used for pitch)
+
+# Deep learning backends (needed by demucs and whisper)
+torch==2.2.2
+torchaudio==2.2.2
+# ↑ For CUDA 12.1 GPU: replace the two lines above with:
+#   pip install torch==2.2.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+
+# Singing-specific ML
+openai-whisper            # lyrics recognition  (model downloaded to ~/.cache/whisper/ on first run)
+demucs                    # vocal isolation     (model downloaded to ~/.cache/torch/hub/  on first run)
+
+# Audio processing
+librosa
+soundfile
+pydub                     # audio format conversion (needs ffmpeg on PATH)
+
+# Pitch extraction (pYIN — no TensorFlow needed)
+# librosa is already listed above; pYIN is built-in
+
+# Alignment
+fastdtw
+
+# Scientific computing
+numpy<2          # torch 2.2.2 was compiled against NumPy 1.x
+scipy
+
+# ── Streamlit UI ───────────────────────────────────────────────────────────────
+streamlit
+streamlit-webrtc          # live microphone recording
+av                        # PyAV for streamlit-webrtc audio frames
+
+# Plotting
+matplotlib
+
+# Utilities
+tqdm
+Levenshtein               # word-level lyrics diff scoring

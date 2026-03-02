@@ -1,0 +1,12 @@
+[server]
+maxUploadSize = 100      # MB — large enough for full songs
+
+[browser]
+gatherUsageStats = false   # Skip first-run email prompt so app launches without input
+
+[theme]
+base            = "dark"
+primaryColor    = "#bd93f9"
+backgroundColor = "#13131f"
+secondaryBackgroundColor = "#1e1e2e"
+textColor       = "#cdd6f4"
